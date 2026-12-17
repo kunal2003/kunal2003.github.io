@@ -477,7 +477,7 @@
       <p class="section-note">Information Systems Technology, with work that stays close to the data.</p>
       <div class="about">
         <img src="assets/avatar.png" alt="Circular monogram KM for Kunal Matta." width="104" height="104">
-        <p>Kunal Matta is a graduate student in Information Systems Technology at George Washington University. He is exploring business analytics and applied AI by replaying operational decisions and checking generated reports against the rows that produced them. His current projects are a synthetic baggage routing simulator, a sample portfolio-event analysis, and a classroom market report built from CSV data.</p>
+        <p>I’m studying Information Systems Technology at George Washington University. I like projects that let me replay a decision and see what changed, from a suitcase rerouted after a sorter outage to a market report built from a CSV. My focus is business analytics and applied AI, especially how to make the output easy to check.</p>
       </div>
     </section>
 
@@ -528,9 +528,14 @@
 
     <section id="exploring" class="reveal" tabindex="-1">
       <h2>What I’m exploring</h2>
+      <p class="section-note">I want to be able to explain what happened, which input mattered, and how I checked the result.</p>
       <div class="exploring">
-        <p>Tracing a workflow decision from the first input to the claim that depends on it. In baggage routing, that is the modeled route, the scanner evidence, and the gate deadline. In an analysis, it is the sample row behind each sentence.</p>
-        <p>Validating AI reports before treating them as finished. A report should name the event, the figure, and the step that produced it, and it should still match the source file when the workflow is run again.</p>
+        <h3>How I test my projects</h3>
+        <ol>
+          <li><strong>Replay the exception.</strong> In Baggage Ops Replay, I follow one simulated bag through a sorter outage and check its scanner trail against the gate deadline.</li>
+          <li><strong>Trace the decision.</strong> In the portfolio event workflow, I find the sample event and the workflow step behind the impact explanation.</li>
+          <li><strong>Reconcile the output.</strong> In the classroom market report, I compare the PowerPoint figures with the original CSV and keep the source date visible.</li>
+        </ol>
       </div>
     </section>
 
