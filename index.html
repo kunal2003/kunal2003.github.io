@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kunal Matta</title>
+  <meta name="description" content="Kunal Matta is a George Washington University graduate student in Information Systems Technology, exploring business analytics and applied AI.">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      --white: #fffdfb;
+      --paper: #f4efe6;
+      --page: #f7f3ec;
+      --navy: #0c2340;
+      --navy-soft: #16345a;
+      --muted: #4a5e76;
+      --line: #e4d9c8;
+      --cobalt: #1f4fd8;
+      --cobalt-deep: #163eae;
+      --shadow: 0 16px 36px rgba(12, 35, 64, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body { max-width: 100%; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--page);
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    a { color: var(--cobalt); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 20;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .skip:focus { top: 0.75rem; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 7vw;
+      background: rgba(247, 243, 236, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-toggle {
+      display: none;
+      margin-left: auto;
+      padding: 0.55rem 0.8rem;
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-toggle .close-label { display: none; }
+
+    .nav-toggle[aria-expanded="true"] .open-label { display: none; }
+
+    .nav-toggle[aria-expanded="true"] .close-label { display: inline; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.85rem;
+    }
+
+    .nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover,
+    #site-menu a[aria-current="true"] { color: var(--cobalt); }
+
+    #site-menu a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--cobalt); }
+
+    main {
+      width: min(1120px, calc(100% - 12vw));
+      margin: 0 auto;
+      padding-bottom: 5rem;
+    }
+
+    .hero {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 4.5rem 0 2rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--cobalt);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p, li, a { overflow-wrap: break-word; }
+
+    h1, h2, h3 { line-height: 1.12; color: var(--navy); }
+
+    h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    h1 span {
+      display: block;
+      width: 5.5rem;
+      height: 0.35rem;
+      margin-top: 0.9rem;
+      background: var(--cobalt);
+      border-radius: 999px;
+    }
+
+    .lede {
+      margin: 1.25rem 0 0;
+      max-width: 36rem;
+      color: var(--navy-soft);
+      font-size: 1.15rem;
+    }
+
+    .hero-visual {
+      margin: 0;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.15rem;
+      border: 2px solid var(--cobalt);
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .button.ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .button:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); color: var(--white); }
+
+    section { padding: 4.25rem 0 0; scroll-margin-top: 5.5rem; }
+
+    section:focus { outline: none; }
+
+    section:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+    }
+
+    .section-note {
+      margin: 0 0 1.75rem;
+      max-width: 40rem;
+      color: var(--muted);
+    }
+
+    .about {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      max-width: 46rem;
+      padding-left: 1.25rem;
+      border-left: 4px solid var(--cobalt);
+    }
+
+    .about img {
+      width: 6.5rem;
+      height: 6.5rem;
+      max-width: none;
+      border-radius: 50%;
+    }
+
+    .about p { margin: 0; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .filters button {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: var(--white);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    article {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 0;
+      padding: 1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .shot {
+      display: block;
+      width: 100%;
+      height: 11rem;
+      object-fit: cover;
+      object-position: left center;
+      border-radius: 12px;
+      background: var(--navy);
+    }
+
+    .index {
+      margin: 0.35rem 0 0;
+      color: var(--cobalt);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    article h3 { margin: 0; font-size: 1.3rem; }
+
+    article h3 a { color: var(--navy); text-decoration: none; }
+
+    article h3 a:hover { color: var(--cobalt); }
+
+    article p { margin: 0; color: var(--navy-soft); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    article[hidden] { display: none; }
+
+    .tags li,
+    .source {
+      display: inline-block;
+      max-width: 100%;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--navy-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .source { align-self: flex-start; color: var(--cobalt); }
+
+    .exploring {
+      max-width: 44rem;
+    }
+
+    .exploring p { margin: 0 0 1rem; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      width: min(1120px, calc(100% - 12vw));
+      margin: 0 auto;
+      padding: 4rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer p { margin: 0; }
+
+    footer ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 719px) {
+      .nav { padding: 0.85rem 1rem; }
+      main, footer { width: min(1120px, calc(100% - 2rem)); }
+      .hero { gap: 1.5rem; padding-top: 2.5rem; }
+      h1 { font-size: 2.5rem; }
+
+      .js .nav-toggle { display: inline-grid; }
+
+      #site-menu { flex-basis: 100%; }
+
+      .js #site-menu { display: none; }
+
+      .js #site-menu.is-open { display: block; }
+
+      .nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+        width: 100%;
+      }
+
+      .nav li a { display: block; padding: 0.6rem 0; }
+    }
+
+    @media (min-width: 720px) {
+      .about { grid-template-columns: auto 1fr; gap: 1.75rem; }
+      .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; padding-top: 5.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .js .reveal,
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">KM</span>
+      Kunal Matta
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="open-label">Menu</span>
+      <span class="close-label">Close</span>
+    </button>
+    <nav id="site-menu" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#exploring">Exploring</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <div id="top" class="hero">
+      <div>
+        <p class="eyebrow">George Washington University</p>
+        <h1>Kunal Matta<span aria-hidden="true"></span></h1>
+        <p class="lede">Graduate student in Information Systems Technology, exploring business analytics and applied AI.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View projects</a>
+          <a class="button ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/routing-blueprint.jpg" alt="Blueprint of curved baggage conveyors carrying three suitcases.">
+      </figure>
+    </div>
+
+    <section id="about" class="reveal" tabindex="-1">
+      <h2>About</h2>
+      <p class="section-note">Information Systems Technology, with work that stays close to the data.</p>
+      <div class="about">
+        <img src="assets/avatar.png" alt="Circular monogram KM for Kunal Matta." width="104" height="104">
+        <p>Kunal Matta is a graduate student in Information Systems Technology at George Washington University. He is exploring business analytics and applied AI by replaying operational decisions and checking generated reports against the rows that produced them. His current projects are a synthetic baggage routing simulator, a sample portfolio-event analysis, and a classroom market report built from CSV data.</p>
+      </div>
+    </section>
+
+    <section id="projects" tabindex="-1">
+      <h2 class="reveal">Projects</h2>
+      <p class="section-note reveal">Three workflows: one routing replay, one portfolio-event analysis, and one classroom report.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="simulation">Simulation</button>
+        <button type="button" aria-pressed="false" data-filter="ai">AI workflows</button>
+      </div>
+      <div class="projects">
+        <article class="reveal" data-category="simulation">
+          <img class="shot" src="assets/baggage-replay.jpg" alt="Baggage Ops Replay screen tracing bag_c91a64 from infeed through a sorter outage to the transfer gate.">
+          <p class="index">01</p>
+          <h3><a href="https://github.com/kunal2003/baggage-ops-replay">Baggage Ops Replay</a></h3>
+          <p>A synthetic baggage routing simulator that replays modeled routes, scanner messages, and gate deadlines. Built with Python, FastAPI, React, and SQLite.</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>React</li>
+            <li>SQLite</li>
+          </ul>
+          <a class="source" href="https://github.com/kunal2003/baggage-ops-replay">Source</a>
+        </article>
+        <article class="reveal" data-category="ai">
+          <p class="index">02</p>
+          <h3>Portfolio Event Impact Analyzer</h3>
+          <p>A Dify, Gemini, and Python workflow that reads sample portfolio events and writes an impact analysis from those events.</p>
+          <ul class="tags">
+            <li>Dify</li>
+            <li>Gemini</li>
+            <li>Python</li>
+          </ul>
+        </article>
+        <article class="reveal" data-category="ai">
+          <p class="index">03</p>
+          <h3>Market Analyst Automation</h3>
+          <p>A classroom workflow that uses Google Antigravity CLI to turn CSV market data into a PowerPoint report.</p>
+          <ul class="tags">
+            <li>Google Antigravity CLI</li>
+            <li>CSV</li>
+            <li>PowerPoint</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="exploring" class="reveal" tabindex="-1">
+      <h2>What I’m exploring</h2>
+      <div class="exploring">
+        <p>Tracing a workflow decision from the first input to the claim that depends on it. In baggage routing, that is the modeled route, the scanner evidence, and the gate deadline. In an analysis, it is the sample row behind each sentence.</p>
+        <p>Validating AI reports before treating them as finished. A report should name the event, the figure, and the step that produced it, and it should still match the source file when the workflow is run again.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal" tabindex="-1">
+      <h2>Contact</h2>
+      <p class="section-note">Code and professional profile.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/kunal2003">GitHub</a>
+        <a class="button ghost" href="https://www.linkedin.com/in/kunalmatta">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Kunal Matta · 2026</p>
+    <ul>
+      <li><a href="https://github.com/kunal2003">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/kunalmatta">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!motion.matches && "IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll(".reveal").forEach(function (node) {
+        observer.observe(node);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (node) {
+        node.classList.add("in");
+      });
+    }
+
+    var toggle = document.querySelector(".nav-toggle");
+    var menu = document.getElementById("site-menu");
+    var phone = window.matchMedia("(max-width: 719px)");
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.classList.toggle("is-open", open);
+    }
+
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!open);
+      if (!open) {
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+
+    menu.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link || !phone.matches) return;
+      var target = document.querySelector(link.getAttribute("href"));
+      setOpen(false);
+      if (target) target.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    phone.addEventListener("change", function () {
+      if (!phone.matches) setOpen(false);
+    });
+
+    var sectionLinks = menu.querySelectorAll('a[href^="#"]');
+    var sectionOrder = ["about", "projects", "exploring", "contact"];
+    var seen = {};
+
+    function markCurrent(id) {
+      sectionLinks.forEach(function (link) {
+        if (id && link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function atBottom() {
+      var root = document.documentElement;
+      return root.scrollHeight - window.scrollY - window.innerHeight <= 4;
+    }
+
+    function chooseCurrent() {
+      if (atBottom()) {
+        markCurrent("contact");
+        return;
+      }
+      var active = "";
+      sectionOrder.forEach(function (id) {
+        if (seen[id]) active = id;
+      });
+      markCurrent(active);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          seen[entry.target.id] = entry.isIntersecting;
+        });
+        chooseCurrent();
+      }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+
+      sectionOrder.forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) sectionObserver.observe(section);
+      });
+      window.addEventListener("scroll", chooseCurrent, { passive: true });
+      window.addEventListener("resize", chooseCurrent);
+      chooseCurrent();
+    }
+
+    document.querySelectorAll(".filters button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var filter = button.getAttribute("data-filter");
+        document.querySelectorAll(".filters button").forEach(function (item) {
+          item.setAttribute("aria-pressed", item === button ? "true" : "false");
+        });
+        document.querySelectorAll(".projects article").forEach(function (card) {
+          card.hidden = filter !== "all" && card.getAttribute("data-category") !== filter;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
